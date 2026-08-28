@@ -60,10 +60,15 @@ export function WorkOrderForm({
     } = useForm<Values>({
         resolver: zodResolver(schema),
         defaultValues: {
-            quantity: 1,
-            unitPrice: 0,
-            ...defaultValues,
-        },
+    customer: "",
+    service: "",
+    quantity: 1,
+    unitPrice: 0,
+    serviceAddress: "",
+    billingAddress: "",
+    serviceDate: "",
+    ...defaultValues,
+},
     });
 
     const quantity = watch("quantity");
