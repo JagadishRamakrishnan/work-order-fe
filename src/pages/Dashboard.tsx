@@ -4,8 +4,6 @@ import {
   CalendarDays,
   CheckCircle2,
   ClipboardList,
-  Download,
-  Eye,
   FileText,
   Plus,
   Users,
@@ -15,16 +13,16 @@ import { EmptyState } from "../components/common/EmptyState";
 import { Spinner } from "../components/common/Spinner";
 import { WorkOrderStatusBadge } from "../components/work-orders/WorkOrderStatusBadge";
 import { useCustomers } from "../hooks/useCustomers";
-import { useInvoices, useDownloadInvoicePdf } from "../hooks/useInvoices";
+import { useInvoices } from "../hooks/useInvoices";
 import { useWorkOrders } from "../hooks/useWorkOrders";
 import { formatCurrency } from "../utils/formatCurrency";
 import { formatDate } from "../utils/formatDate";
 
 const cardStyles = [
-  "#8B5CF6", // Violet
-  "#F59E0B", // Amber
-  "#10B981", // Emerald
-  "#0EA5E9", // Sky
+  "#8B5CF6", 
+  "#F59E0B",
+  "#10B981", 
+  "#0EA5E9", 
 ];
 
 const icons = [Users, ClipboardList, CheckCircle2, FileText];
@@ -34,7 +32,6 @@ export default function Dashboard() {
   const { data: customers, isLoading: loadingCustomers } = useCustomers();
   const { data: workOrders, isLoading: loadingWorkOrders } = useWorkOrders();
   const { data: invoices, isLoading: loadingInvoices } = useInvoices();
-  const downloadInvoice = useDownloadInvoicePdf();
 
   const isLoading = loadingCustomers || loadingWorkOrders || loadingInvoices;
 
