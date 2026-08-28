@@ -1,0 +1,20 @@
+import { Customer } from "./customer";
+export type WorkOrderStatus="Pending"|"Completed";
+export interface WorkOrder{_id:string;
+customer:Customer;
+service:string;
+quantity:number;
+unitPrice:number;
+serviceAddress:string;
+billingAddress:string;
+serviceDate:string;
+status:WorkOrderStatus;
+totalAmount:number;
+createdAt:string;
+updatedAt:string} export interface CreateWorkOrderPayload{customer:string;
+service:string;
+quantity:number;
+unitPrice:number;
+serviceAddress:string;
+billingAddress:string;
+serviceDate:string} export interface UpdateWorkOrderPayload extends Partial<CreateWorkOrderPayload>{status?:WorkOrderStatus}

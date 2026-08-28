@@ -1,0 +1,6 @@
+import { api } from "./api"; import { ApiResponse } from "../types/invoice"; import { WorkOrder,CreateWorkOrderPayload,UpdateWorkOrderPayload } from "../types/workOrder";
+export async function fetchWorkOrders():Promise<WorkOrder[]>{const {data}=await api.get<ApiResponse<WorkOrder[]>>("/work-orders");return data.data??[]}
+export async function createWorkOrder(payload:CreateWorkOrderPayload):Promise<WorkOrder>{const {data}=await api.post<ApiResponse<WorkOrder>>("/work-orders",payload);if(!data.data)throw new Error("Work order creation did not return data");return data.data}
+export async function updateWorkOrder(id:string,payload:UpdateWorkOrderPayload):Promise<WorkOrder>{const {data}=await api.put<ApiResponse<WorkOrder>>(`/work-orders/${id}`,payload);if(!data.data)throw new Error("Work order update did not return data");return data.data}
+export async function deleteWorkOrder(id:string):Promise<void>{await api.delete(`/work-orders/${id}`)}
+export async function generateInvoice(workOrderId:string):Promise<{_id:string}>{const {data}=await api.post<ApiResponse<{_id:string}>>(`/work-orders/${workOrderId}/invoice`);if(!data.data)throw new Error("Invoice generation did not return data");return data.data}
