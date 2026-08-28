@@ -91,12 +91,11 @@ export default function Dashboard() {
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <Button variant="ghost" className="h-14 justify-start px-5 bg-[#8B5CF6] text-white hover:bg-[#7C3AED]" onClick={() => navigate("/customers/new")}>
+        <Button  className="h-14 justify-start px-5 bg-[#8B5CF6] text-white hover:bg-[#7C3AED]" onClick={() => navigate("/customers/new")}>
           <Plus className="h-5 w-5" />
           Add Customer
         </Button>
         <Button
-        variant="ghost"
           className="h-14 justify-start bg-[#F59E0B] px-5 text-white hover:bg-[#D97706]"
           onClick={() => navigate("/work-orders/new")}
         >
@@ -104,7 +103,7 @@ export default function Dashboard() {
           Create Work Order
         </Button>
         <Button
-variant="ghost"
+
           className="h-14 justify-start bg-[#10B981] px-5 text-white hover:bg-[#059669]"
           onClick={() => navigate("/work-orders")}
         >
@@ -112,7 +111,6 @@ variant="ghost"
           View Work Orders
         </Button>
         <Button
-        variant="ghost"
           className="h-14 justify-start bg-[#3B82F6] px-5 text-white hover:bg-[#2563EB]"
           onClick={() => navigate("/invoices")}
         >
